@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct AppTextField: View {
+    //
     let label: String
     let hintText: String
     @Binding var text: String
@@ -21,6 +22,8 @@ struct AppTextField: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            
+            
             Text(label)
                 .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(.font)
@@ -66,7 +69,7 @@ struct AppTextField: View {
                     )
             }
             
-//
+
         }
     }
 }

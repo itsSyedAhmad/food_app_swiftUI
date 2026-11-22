@@ -16,7 +16,7 @@ struct MenuView: View {
                     ForEach(Array(FoodCategory.displayCases.enumerated()), id: \.element) { item in
                         let index = item.offset
                         let category = item.element
-                        
+
                         HStack {
                             CategoryItemCard(category: category, onTap: {
                                 selectedCategory = category
@@ -35,7 +35,7 @@ struct MenuView: View {
                 .background(.orangeBase)
             }
             .frame(height: 135)
-            
+
             Color.whiteBase
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .clipShape(

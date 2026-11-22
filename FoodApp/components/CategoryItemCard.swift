@@ -8,8 +8,10 @@
 import SwiftUI
 
 struct CategoryItemCard: View {
+    
     let category : FoodCategory
     let onTap : () -> Void
+    
     var body: some View {
         VStack{
             Image(category.icon)
