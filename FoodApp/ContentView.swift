@@ -11,6 +11,8 @@ import SwiftData
 struct ContentView: View {
     
     @StateObject private var authController = AuthController()
+    
+    
    
 
     var body: some View {
@@ -24,6 +26,7 @@ struct ContentView: View {
             }
         }
         .environmentObject(authController)
+        
          
         
     }

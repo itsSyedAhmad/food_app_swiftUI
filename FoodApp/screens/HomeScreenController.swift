@@ -8,8 +8,14 @@
 import SwiftUI
 
 struct HomeScreenController: View {
+    @StateObject private var foodController = FoodController()
+
     var body: some View {
         AppLayout(content: MainScreenContent(), header: MainScreenHeader())
+            .environmentObject(foodController)
+            .onAppear {
+                foodController.getFoods()
+            }
     }
 }
 
@@ -21,19 +27,20 @@ struct MainScreenHeader: View {
 
 struct MainScreenContent: View {
     @State var selectedTab: MainTab = .home
-    @State var selectedCategory: FoodCategory = .none
+    @EnvironmentObject private var foodController: FoodController
 
     @ViewBuilder
     var currentView: some View {
         switch selectedTab {
         case .home:
             HomeView(onTapCategory: { category in
-                selectedCategory = category
+                foodController.setFoodCategory(newCategory: category)
+
                 selectedTab = .menu
             })
 
         case .menu:
-            MenuView(selectedCategory: $selectedCategory)
+            MenuView()
 
         case .favorites:
             FavoriteView()
@@ -50,13 +57,13 @@ struct MainScreenContent: View {
         VStack(spacing: 0) {
             currentView
 
-            BottomNavigationBarView(selectedTab: $selectedTab, selectedCategory: $selectedCategory)
+            BottomNavigationBarView(selectedTab: $selectedTab)
         }
     }
 
     struct BottomNavigationBarView: View {
         @Binding var selectedTab: MainTab
-        @Binding var selectedCategory: FoodCategory
+        @EnvironmentObject private var foodController: FoodController
         var body: some View {
             HStack(alignment: .firstTextBaseline, spacing: 0) {
                 ForEach(MainTab.allCases, id: \.self) { tab in
@@ -74,7 +81,7 @@ struct MainScreenContent: View {
                         .padding(.vertical, 7)
                         .onTapGesture {
                             selectedTab = tab
-                            selectedCategory = .none
+                            foodController.setFoodCategory(newCategory: .none)
                         }
 
                         Spacer()
@@ -100,4 +107,3 @@ struct MainScreenContent: View {
 #Preview {
     HomeScreenController()
 }
-
