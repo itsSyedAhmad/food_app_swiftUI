@@ -9,10 +9,12 @@ import SwiftUI
 
 struct HomeScreenController: View {
     @StateObject private var foodController = FoodController()
+    @State private var router = AppRoutes()
 
     var body: some View {
-        AppLayout(content: MainScreenContent(), header: MainScreenHeader())
+        MainScreenContent()
             .environmentObject(foodController)
+            .environment(router)
             .onAppear {
                 foodController.getFoods()
             }
@@ -59,6 +61,7 @@ struct MainScreenContent: View {
 
             BottomNavigationBarView(selectedTab: $selectedTab)
         }
+        .ignoresSafeArea(edges: .bottom)
     }
 
     struct BottomNavigationBarView: View {

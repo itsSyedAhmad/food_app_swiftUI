@@ -5,6 +5,8 @@ struct AppLayout<Header: View, Content: View>: View {
 
     let content: Content
     let header: Header
+    
+    var headerHeight = 129.0
 
     var body: some View {
 
@@ -15,14 +17,14 @@ struct AppLayout<Header: View, Content: View>: View {
                 // Header
                 header
                     .frame(maxWidth: .infinity)
-                    .frame(height: 129)
+                    .frame(height: (headerHeight))
                     .padding(.horizontal, 36)
                     .background(.yellowBase)
 
                 // Main Content
                 content
                     .frame(maxWidth: .infinity)
-                    .frame(height: geometry.size.height - 129)
+                    .frame(height: geometry.size.height - headerHeight)
                     .background {
                         Color.whiteBase
                             .clipShape(

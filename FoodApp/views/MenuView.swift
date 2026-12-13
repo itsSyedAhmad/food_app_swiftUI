@@ -1,77 +1,131 @@
-//
-//  MenuView.swift
-//  FoodApp
-//
-//  Created by Saif Ahmad on 14/11/26.
-//
 
 import SwiftUI
 
 struct MenuView: View {
-   
-    @EnvironmentObject private var foodController: FoodController
-    var body: some View {
-        VStack(spacing: 0) {
-            GeometryReader { p in
-                HStack(spacing: 0) {
-                    ForEach(Array(FoodCategory.displayCases.enumerated()), id: \.element) { item in
-                        let index = item.offset
-                        let category = item.element
 
-                        HStack {
-                            CategoryItemCard(category: category, onTap: {
-                                foodController.setFoodCategory(newCategory: category)
-                                
-                            })
-                        }
-                        .frame(maxHeight: .infinity)
-                        .frame(maxWidth: p.size.width / 5, alignment: .topLeading)
-                        .padding(EdgeInsets(top: 11, leading: 9, bottom: 0, trailing: 0))
-                        .background(foodController.selectedCategory == category ? .whiteBase : .clear)
-                        .clipShape(CurvedTabShape(radius: 30))
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 120, alignment: .topLeading)
-                .padding(EdgeInsets(top: 15, leading: 35, bottom: 0, trailing: 35))
-                .background(.orangeBase)
-            }
-            .frame(height: 135)
-            
-            
-            Color.white
-                
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(.whiteBase)
-                .clipShape(
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: 30,
-                        topTrailingRadius: 30
-                    )
-                )
-                
-                .overlay {
-                    ScrollView{
-                        VStack{
-                            ForEach(foodController.food) { food in
-                                FoodCard(food: food)
-                                    .padding(.top,25)
+    @EnvironmentObject private var foodController: FoodController
+
+    @Environment(AppRoutes.self) private var router
+
+    var body: some View {
+
+        @Bindable var router = router
+
+        NavigationStack(path: $router.menuPath) {
+
+            AppLayout(
+                content: VStack(spacing: 0) {
+
+                    GeometryReader { p in
+
+                        HStack(spacing: 0) {
+
+                            ForEach(
+                                Array(FoodCategory.displayCases.enumerated()),
+                                id: \.element
+                            ) { item in
+
+                                let index = item.offset
+                                let category = item.element
+
+                                HStack {
+                                    CategoryItemCard(
+                                        category: category,
+                                        onTap: {
+                                            foodController.setFoodCategory(
+                                                newCategory: category
+                                            )
+                                        }
+                                    )
+                                }
+                                .frame(maxHeight: .infinity)
+                                .frame(
+                                    maxWidth: p.size.width / 5,
+                                    alignment: .topLeading
+                                )
+                                .padding(
+                                    EdgeInsets(
+                                        top: 11,
+                                        leading: 9,
+                                        bottom: 0,
+                                        trailing: 0
+                                    )
+                                )
+                                .background(
+                                    foodController.selectedCategory == category
+                                    ? .whiteBase : .clear
+                                )
+                                .clipShape(CurvedTabShape(radius: 30))
                             }
                         }
-                        .padding(.horizontal,36)
-                    }}
-                
-            
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 120, alignment: .topLeading)
+                        .padding(
+                            EdgeInsets(
+                                top: 15,
+                                leading: 35,
+                                bottom: 0,
+                                trailing: 35
+                            )
+                        )
+                        .background(.orangeBase)
+                    }
+                    .frame(height: 135)
+
+                    Color.white
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(.whiteBase)
+                        .clipShape(
+                            UnevenRoundedRectangle(
+                                topLeadingRadius: 30,
+                                topTrailingRadius: 30
+                            )
+                        )
+                        .overlay {
+
+                            ScrollView {
+                                VStack {
+
+                                    ForEach(foodController.food) { food in
+
+                                        FoodCard(food: food)
+                                            .padding(.top, 25)
+                                            .onTapGesture {
+                                                router.showFoodDetails(food: food)
+                                            }
+                                    }
+                                    .padding(.horizontal, 36)
+                                }
+                            }
+                        }
+                }
+                .frame(
+                    maxWidth: .infinity,
+                    maxHeight: .infinity,
+                    alignment: .topLeading
+                )
+                .background(.orangeBase),
+
+                header: Text("Menu View")
+            )
+            .navigationDestination(for: MenuRoute.self) { route in
+
+                switch route {
+
+                case .foodDetails(food: let food):
+                    FoodDetailsScreen()
+                }
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.orangeBase)
     }
 }
 
 struct CurvedTabShape: Shape {
+
     var radius: CGFloat = 30
 
     func path(in rect: CGRect) -> Path {
+
         let w = rect.width
         let h = rect.height
         let r = min(radius, w / 2)
@@ -112,12 +166,15 @@ struct CurvedTabShape: Shape {
 }
 
 #Preview {
-    @Previewable @State var selectedCategory: FoodCategory = .none
-    @Previewable @StateObject var foodController = FoodController()
+
+    @Previewable @State  var selectedCategory: FoodCategory = .none
+
+    @Previewable @StateObject  var foodController = FoodController()
+
     MenuView()
         .environmentObject(foodController)
+        .environment(AppRoutes())
         .onAppear {
-                    foodController.getFoods()
-                }
+            foodController.getFoods()
+        }
 }
-

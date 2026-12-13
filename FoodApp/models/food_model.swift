@@ -8,7 +8,7 @@
 import Foundation
 
 
-struct Food : Identifiable , Decodable{
+struct Food : Identifiable , Decodable , Hashable{
     let id : Int
     let name : String
     let description : String
